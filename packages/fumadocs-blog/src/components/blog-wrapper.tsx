@@ -1,4 +1,3 @@
-import type { loader } from "fumadocs-core/source";
 import { notFound } from "next/navigation";
 import { BlogList, CategoryBlogList } from "./blog-list";
 import { SinglePost } from "./single-post";
@@ -14,12 +13,12 @@ import {
   getCategorySlug,
   getPageNumber,
 } from "./page-type";
-import { type BlogConfiguration } from "./types";
+import { type BlogConfiguration, type BlogSource } from "./types";
 import { getSortedByDatePosts } from "./utils";
 
 interface BlogWrapperProps {
   params: { slug?: string[] };
-  blogSource: ReturnType<typeof loader>;
+  blogSource: BlogSource;
   posts: any[];
   configuration: BlogConfiguration;
   getCategoryBySlug: (slug: string) => any;

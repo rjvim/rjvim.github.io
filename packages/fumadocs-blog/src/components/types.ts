@@ -35,6 +35,28 @@ export type BlogPost = {
   [key: string]: any;
 };
 
+/**
+ * Page returned by the blog source; `data` mirrors the frontmatter schema
+ * of the blog collection (see apps/web source.config.ts).
+ */
+export interface BlogSourcePage {
+  data: BlogPost["data"];
+  url: string;
+  [key: string]: any;
+}
+
+/**
+ * Minimal shape of the fumadocs loader output used by the blog.
+ */
+export interface BlogSource {
+  getPage: (
+    slugs: string[] | undefined,
+    options?: any,
+  ) => BlogSourcePage | undefined;
+  getPages: (language?: string) => BlogSourcePage[];
+  [key: string]: any;
+}
+
 export interface BlogConstants {
   blogTitle: string;
   blogDescription: string;

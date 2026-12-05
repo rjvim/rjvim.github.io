@@ -15,7 +15,7 @@ interface SeriesListProps {
 
 export function SeriesList({
   seriesSlug,
-  configuration = {},
+  configuration = { config: { blogBase: "/blog", pageSize: 5 } },
   posts = [],
   getSeriesBySlug,
 }: SeriesListProps) {

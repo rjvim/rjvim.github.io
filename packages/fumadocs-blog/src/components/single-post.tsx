@@ -157,11 +157,9 @@ export function SinglePost({
             style: "clerk",
             single: false,
           }}
-          article={{
-            className: classNames(
-              "!m-[unset] max-w-none bg-zinc-50/50 dark:bg-zinc-900/50 py-8 md:py-12"
-            ),
-          }}
+          className={classNames(
+            "!m-[unset] max-w-none bg-zinc-50/50 dark:bg-zinc-900/50 py-8 md:py-12",
+          )}
         >
           <DocsBody>
             <MDX configuration={mdxComponents} />
