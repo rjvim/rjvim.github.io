@@ -16,7 +16,7 @@
   "devDependencies": {
     "prettier": "^3.10.2",
     "turbo": "^2.11.13",
-    "typescript": "7.0.2"
+    "typescript": "5.8.2"
   },
   "packageManager": "pnpm@11.10.0",
   "engines": {

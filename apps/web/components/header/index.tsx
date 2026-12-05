@@ -59,7 +59,7 @@ const NavbarLink = ({
   ...props
 }: {
   item: LinkItemType;
-  variant?: string;
+  variant?: "main" | "icon" | "button";
   className?: string;
   "aria-label"?: string;
   children?: ReactNode;

@@ -7,7 +7,7 @@
     "dev": "next dev --turbopack --port 3000",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint --max-warnings 0",
+    "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
     "serve": "npx serve@latest out",
     "postinstall": "fumadocs-mdx",
@@ -58,7 +58,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "eslint": "^10.16.0",
-    "typescript": "7.0.2"
+    "eslint": "^9.24.0",
+    "typescript": "5.8.2"
   }
 }
