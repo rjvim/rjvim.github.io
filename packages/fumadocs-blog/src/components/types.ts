@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import type { GetPageOptions } from "fumadocs-core/source";
 
 /**
  * Configuration for blog URLs and paths
@@ -42,7 +43,6 @@ export type BlogPost = {
 export interface BlogSourcePage {
   data: BlogPost["data"];
   url: string;
-  [key: string]: any;
 }
 
 /**
@@ -51,10 +51,9 @@ export interface BlogSourcePage {
 export interface BlogSource {
   getPage: (
     slugs: string[] | undefined,
-    options?: any,
+    options?: string | GetPageOptions,
   ) => BlogSourcePage | undefined;
   getPages: (language?: string) => BlogSourcePage[];
-  [key: string]: any;
 }
 
 export interface BlogConstants {
