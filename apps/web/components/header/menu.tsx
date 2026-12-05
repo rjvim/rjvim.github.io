@@ -10,7 +10,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from "fumadocs-ui/components/ui/navigation-menu";
-import { BaseLinkItem, type LinkItemType } from "fumadocs-ui/layouts/links";
+import { LinkItem, type LinkItemType } from "fumadocs-ui/layouts/shared";
 import type { ComponentPropsWithoutRef } from "react";
 
 const menuItemVariants = cva("", {
@@ -70,7 +70,7 @@ export const MenuLinkItem = ({
 
   return (
     <NavigationMenuLink asChild>
-      <BaseLinkItem
+      <LinkItem
         item={item}
         className={cn(
           menuItemVariants({ variant: item.type }),
@@ -80,7 +80,7 @@ export const MenuLinkItem = ({
       >
         {item.icon}
         {item.type === "icon" ? undefined : item.text}
-      </BaseLinkItem>
+      </LinkItem>
     </NavigationMenuLink>
   );
 };

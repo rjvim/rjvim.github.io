@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./styles/globals.css";
 import { cn } from "@repo/shadverse/lib/utils";
-import { RootProvider } from "fumadocs-ui/provider";
+import { RootProvider } from "fumadocs-ui/provider/next";
 import { description } from "./layout.config";
 import { baseUrl, createMetadata } from "@/lib/metadata";
 import { GoogleAnalytics } from "@next/third-parties/google";

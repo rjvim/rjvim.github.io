@@ -13,25 +13,25 @@
   },
   "peerDependencies": {
     "@radix-ui/react-slot": "^1.2.0",
-    "fumadocs-core": "^15.8.5",
-    "fumadocs-ui": "^15.8.5",
-    "next": "^15.5.20"
+    "fumadocs-core": "^16.19.10",
+    "fumadocs-ui": "^16.19.10",
+    "next": "^16.5.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/shadverse": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@turbo/gen": "^2.11.13",
-    "@types/node": "^22.20.7",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3",
-    "eslint": "^9.39.5",
-    "typescript": "5.8.2"
+    "@types/node": "^26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "^10.16.0",
+    "typescript": "7.0.2"
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "fumadocs-mdx": "^11.10.1",
-    "lucide-react": "^0.488.0",
+    "fumadocs-mdx": "^15.6.5",
+    "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3"

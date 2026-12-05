@@ -1,20 +1,10 @@
-import { blog } from "@/.source";
+import { blog } from "@/.source/server";
+import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
 import { loader } from "fumadocs-core/source";
-import { createMDXSource } from "fumadocs-mdx";
-import type { InferMetaType, InferPageType } from "fumadocs-core/source";
-import type { PageTree } from "fumadocs-core/server";
-
-const blogMdxSource = createMDXSource(blog);
 
 export const blogSource = loader({
   baseUrl: "/blog",
-  source: {
-    ...blogMdxSource,
-    files:
-      typeof blogMdxSource.files === "function"
-        ? blogMdxSource.files()
-        : blogMdxSource.files,
-  },
+  source: toFumadocsSource(blog, []),
 });
 
 export const {

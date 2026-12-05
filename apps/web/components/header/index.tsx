@@ -1,28 +1,79 @@
 import Link from "fumadocs-core/link";
+import { cva } from "class-variance-authority";
+import type { ReactNode } from "react";
+import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import {
-  LanguageToggle,
-  LanguageToggleText,
-} from "fumadocs-ui/components/layout/language-toggle";
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuLink,
+} from "fumadocs-ui/components/ui/navigation-menu";
 import {
-  LargeSearchToggle,
-  SearchToggle,
-} from "fumadocs-ui/components/layout/search-toggle";
-// import { ThemeToggle } from "fumadocs-ui/components/layout/theme-toggle";
-import { NavigationMenuList } from "fumadocs-ui/components/ui/navigation-menu";
+  LanguageSelect,
+  LanguageSelectText,
+} from "fumadocs-ui/layouts/shared/slots/language-select";
+import {
+  FullSearchTrigger,
+  SearchTrigger,
+} from "fumadocs-ui/layouts/shared/slots/search-trigger";
 import type { HomeLayoutProps } from "fumadocs-ui/layouts/home";
 import {
-  NavbarLink,
   NavbarMenu,
   NavbarMenuContent,
   NavbarMenuTrigger,
 } from "fumadocs-ui/layouts/home/navbar";
-import type { LinkItemType } from "fumadocs-ui/layouts/links";
-import { SearchOnly } from "fumadocs-ui/provider";
+import { LinkItem, type LinkItemType } from "fumadocs-ui/layouts/shared";
+import { SearchOnly } from "fumadocs-ui/contexts/search";
 import { ChevronDown, Languages } from "lucide-react";
 import { ThemeToggle } from "../theme-toggle";
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from "./menu";
 import { Navbar, NavbarMenuLink } from "./navbar";
 import { cn } from "@repo/shadverse/lib/utils";
+
+// fumadocs-ui 16 removed NavbarLink from layouts/home/navbar; recreated
+// locally with the same variants fumadocs-ui 15 used (linkVariants).
+const navItemVariants = cva(
+  "inline-flex items-center gap-1 p-2 text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground data-[active=true]:text-fd-primary [&_svg]:size-4",
+);
+const navbarLinkVariants = cva("", {
+  variants: {
+    variant: {
+      main: navItemVariants(),
+      button: buttonVariants({
+        color: "secondary",
+        className: "gap-1.5 [&_svg]:size-4",
+      }),
+      icon: buttonVariants({
+        color: "ghost",
+        size: "icon",
+      }),
+    },
+  },
+  defaultVariants: {
+    variant: "main",
+  },
+});
+
+const NavbarLink = ({
+  item,
+  variant,
+  ...props
+}: {
+  item: LinkItemType;
+  variant?: string;
+  className?: string;
+  "aria-label"?: string;
+  children?: ReactNode;
+}) => (
+  <NavigationMenuItem>
+    <NavigationMenuLink asChild>
+      <LinkItem
+        {...props}
+        item={item as Extract<LinkItemType, { url: string }>}
+        className={cn(navbarLinkVariants({ variant }), props.className)}
+      />
+    </NavigationMenuLink>
+  </NavigationMenuItem>
+);
 
 export const Header = ({
   nav: { enableSearch = true, ...nav } = {},
@@ -61,8 +112,8 @@ export const Header = ({
       <div className="flex flex-1 flex-row items-center justify-end lg:gap-1.5">
         {enableSearch ? (
           <SearchOnly>
-            <SearchToggle className="lg:hidden" />
-            <LargeSearchToggle className="w-full max-w-[240px] max-lg:hidden" />
+            <SearchTrigger className="lg:hidden" />
+            <FullSearchTrigger className="w-full max-w-[240px] max-lg:hidden" />
           </SearchOnly>
         ) : null}
         {/* <ThemeToggle className='max-lg:hidden' /> */}
@@ -98,11 +149,11 @@ export const Header = ({
               ))}
               <div className="flex-1" />
               {i18n ? (
-                <LanguageToggle>
+                <LanguageSelect>
                   <Languages className="size-5" />
-                  <LanguageToggleText />
+                  <LanguageSelectText />
                   <ChevronDown className="size-3 text-fd-muted-foreground" />
-                </LanguageToggle>
+                </LanguageSelect>
               ) : null}
               <ThemeToggle />
             </div>
