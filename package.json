@@ -14,8 +14,8 @@
     "web:serve": "turbo run serve --filter=web"
   },
   "devDependencies": {
-    "prettier": "^3.5.3",
-    "turbo": "^2.5.0",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.13",
     "typescript": "5.8.2"
   },
   "packageManager": "pnpm@11.10.0",

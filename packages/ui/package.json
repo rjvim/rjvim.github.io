@@ -18,16 +18,16 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/shadverse": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@turbo/gen": "^2.5.0",
-    "@types/node": "^22.14.0",
+    "@turbo/gen": "^2.11.13",
+    "@types/node": "^22.20.7",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
-    "eslint": "^9.24.0",
+    "eslint": "^9.39.5",
     "typescript": "5.8.2"
   },
   "dependencies": {
     "lucide-react": "^0.488.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
