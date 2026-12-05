@@ -79,7 +79,8 @@ export const Header = ({
   nav: { enableSearch = true, ...nav } = {},
   i18n = false,
   finalLinks,
-}: HomeLayoutProps & {
+}: Omit<HomeLayoutProps, "nav"> & {
+  nav?: NonNullable<HomeLayoutProps["nav"]> & { enableSearch?: boolean };
   finalLinks: LinkItemType[];
 }) => {
   const navItems = finalLinks.filter((item) =>
@@ -95,7 +96,7 @@ export const Header = ({
         href={nav.url ?? "/"}
         className="inline-flex items-center gap-2.5 font-semibold"
       >
-        {nav.title}
+        {typeof nav.title === "function" ? <nav.title /> : nav.title}
       </Link>
       {nav.children}
       <NavigationMenuList className="ml-2 flex flex-row items-center gap-2 max-sm:hidden">

@@ -47,7 +47,11 @@ export default function BigFooter({
         <GridBackground maxWidthClass="container" />
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           <div className="space-y-8">
-            {baseOptions.nav?.title}
+            {typeof baseOptions.nav?.title === "function" ? (
+              <baseOptions.nav.title />
+            ) : (
+              baseOptions.nav?.title
+            )}
             <p className="text-sm/6 text-balance text-gray-600">
               {companyDescription}
             </p>

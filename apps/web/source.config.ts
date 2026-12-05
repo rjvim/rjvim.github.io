@@ -44,7 +44,6 @@ export const blog = defineCollections({
 });
 
 export default defineConfig({
-  lastModifiedTime: "git",
   mdxOptions: {
     providerImportSource: "@/mdx-components",
     rehypeCodeOptions: {

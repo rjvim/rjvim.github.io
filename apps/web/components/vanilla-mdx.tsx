@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { TableOfContents } from "fumadocs-core/server";
+import type { TableOfContents } from "fumadocs-core/toc";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { DocsPage } from "fumadocs-ui/page";
 import { cn } from "@repo/shadverse/lib/utils";
@@ -41,9 +41,7 @@ export default function VanillaMdx({
         <GridBackground maxWidthClass="container" />
         <DocsPage
           toc={toc}
-          article={{
-            className: "vanilla-page-article !m-[unset] max-w-none",
-          }}
+          className="vanilla-page-article !m-[unset] max-w-none"
           tableOfContent={{
             style: "clerk",
             single: false,
