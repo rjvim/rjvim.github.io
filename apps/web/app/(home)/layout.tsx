@@ -57,7 +57,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       icon: SocialIcons.github,
     },
     {
-      name: "YouTube",
+      name: "LinkedIn",
       href: "https://www.linkedin.com/in/rajivseelam/",
       icon: SocialIcons.linkedIn,
     },
