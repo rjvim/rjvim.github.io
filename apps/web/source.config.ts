@@ -35,6 +35,21 @@ export const blog = defineCollections({
           return z.NEVER;
         }
       }),
+    lastModified: z
+      .string()
+      .or(z.date())
+      .transform((value, context) => {
+        try {
+          return new Date(value);
+        } catch {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid date",
+          });
+          return z.NEVER;
+        }
+      })
+      .optional(),
     tags: z.array(z.string()).optional(),
     image: z.string().optional(),
     draft: z.boolean().optional().default(false),

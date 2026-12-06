@@ -28,6 +28,7 @@ export type BlogPost = {
   slugs?: string[];
   data: {
     date: Date;
+    lastModified?: Date;
     tags?: string[];
     series?: string;
     seriesPart?: number;

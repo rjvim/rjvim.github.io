@@ -149,7 +149,6 @@ export function SinglePost({
         <DocsPage
           toc={page.data.toc}
           full={page.data.full}
-          lastUpdate={lastUpdate}
           footer={{
             enabled: false,
           }}
@@ -164,6 +163,18 @@ export function SinglePost({
           <DocsBody>
             <MDX configuration={mdxComponents} />
           </DocsBody>
+          {lastUpdate && (
+            <div className="flex flex-row flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-fd-muted-foreground">
+                Last updated on{" "}
+                {lastUpdate.toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
+            </div>
+          )}
         </DocsPage>
       </DocsLayout>
     </>

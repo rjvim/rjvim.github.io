@@ -109,8 +109,9 @@ export async function BlogWrapper({
 
     if (!page) notFound();
 
-    const lastModified = page?.data.date;
-    const lastUpdate = lastModified ? new Date(lastModified) : undefined;
+    // Prefer an explicit frontmatter `lastModified`; fall back to the post `date`.
+    const lastUpdated = page?.data.lastModified ?? page?.data.date;
+    const lastUpdate = lastUpdated ? new Date(lastUpdated) : undefined;
     const tags = page?.data.tags ?? [];
 
     return (
