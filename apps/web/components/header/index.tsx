@@ -16,17 +16,12 @@ import {
   SearchTrigger,
 } from "fumadocs-ui/layouts/shared/slots/search-trigger";
 import type { HomeLayoutProps } from "fumadocs-ui/layouts/home";
-import {
-  NavbarMenu,
-  NavbarMenuContent,
-  NavbarMenuTrigger,
-} from "fumadocs-ui/layouts/home/navbar";
 import { LinkItem, type LinkItemType } from "fumadocs-ui/layouts/shared";
 import { SearchOnly } from "fumadocs-ui/contexts/search";
 import { ChevronDown, Languages } from "lucide-react";
 import { ThemeToggle } from "../theme-toggle";
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from "./menu";
-import { Navbar, NavbarMenuLink } from "./navbar";
+import { Navbar } from "./navbar";
 import { cn } from "@repo/shadverse/lib/utils";
 
 // fumadocs-ui 16 removed NavbarLink from layouts/home/navbar; recreated
@@ -174,47 +169,13 @@ const NavbarLinkItem = ({
 }) => {
   if (item.type === "custom") return <div {...props}>{item.children}</div>;
 
-  if (item.type === "menu") {
-    const children = item.items.map((child, j) => {
-      if (child.type === "custom")
-        return <div key={j.toString()}>{child.children}</div>;
-
-      const { banner, footer, ...rest } = child.menu ?? {};
-
-      return (
-        <NavbarMenuLink key={j.toString()} href={child.url} {...rest}>
-          {banner ??
-            (child.icon ? (
-              <div className="w-fit rounded-md border bg-fd-muted p-1 [&_svg]:size-4">
-                {child.icon}
-              </div>
-            ) : null)}
-          <p className="-mb-1 font-medium text-sm">{child.text}</p>
-          {child.description ? (
-            <p className="text-[13px] text-fd-muted-foreground">
-              {child.description}
-            </p>
-          ) : null}
-          {footer}
-        </NavbarMenuLink>
-      );
-    });
-
-    return (
-      <NavbarMenu>
-        <NavbarMenuTrigger {...props}>
-          {item.url ? <Link href={item.url}>{item.text}</Link> : item.text}
-        </NavbarMenuTrigger>
-        <NavbarMenuContent>{children}</NavbarMenuContent>
-      </NavbarMenu>
-    );
-  }
-
   return (
     <NavbarLink
       {...props}
       item={item}
-      variant={item.type}
+      // This header has no dropdown-menu support; a menu-type item would
+      // degrade to a plain link. (The app's link items are all icon-type.)
+      variant={item.type === "menu" ? "main" : item.type}
       aria-label={item.type === "icon" ? item.label : undefined}
     >
       {item.type === "icon" ? item.icon : item.text}
