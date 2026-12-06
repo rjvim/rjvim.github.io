@@ -80,6 +80,7 @@ export function SinglePost({
                   year: "numeric",
                   month: "long",
                   day: "numeric",
+                  timeZone: "UTC",
                 })}
               </span>
             </div>
@@ -177,6 +178,7 @@ export function SinglePost({
                   year: "numeric",
                   month: "long",
                   day: "numeric",
+                  timeZone: "UTC",
                 })}
               </p>
             </div>
