@@ -5,7 +5,11 @@ import { cva } from "class-variance-authority";
 import { Airplay, Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
-import { type HTMLAttributes, useLayoutEffect, useState } from "react";
+import { type HTMLAttributes, useSyncExternalStore } from "react";
+
+// Empty store for the hydration-safe "mounted" flag: nothing to subscribe to,
+// the snapshot alone carries the server-vs-client difference.
+const emptySubscribe = () => () => {};
 
 const themes = [
   {
@@ -47,16 +51,19 @@ export function ThemeToggle({
   mode?: "light-dark" | "light-dark-system";
 }) {
   const { setTheme, theme: currentTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // "Mounted" without setState-in-effect: during hydration React renders with
+  // the server snapshot (false -> no mismatch with the server HTML), then
+  // re-renders once on the client with true (right icon after hydration).
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const container = cn(
     "relative inline-flex items-center rounded-full p-1 ring-1 ring-border",
     className
   );
-
-  useLayoutEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleChangeTheme = async (theme: Theme) => {
     function update() {
@@ -83,9 +90,12 @@ export function ThemeToggle({
 
         // Add a class to identify this is a theme toggle transition
         document.documentElement.classList.add("theme-toggle-transition");
-        document.documentElement.style.viewTransitionName = "root";
+        document.documentElement.style.setProperty(
+          "view-transition-name",
+          "root"
+        );
         await document.startViewTransition(update).finished;
-        document.documentElement.style.viewTransitionName = "";
+        document.documentElement.style.setProperty("view-transition-name", "");
         document.documentElement.classList.remove("theme-toggle-transition");
       }
     } else {

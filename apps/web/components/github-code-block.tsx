@@ -186,6 +186,14 @@ export default async function GithubCodeBlock({
   highlightLines,
   wrapper,
 }: GithubCodeBlockProps) {
+  // Compute everything in try/catch, then render once outside of it
+  // (constructing JSX inside try/catch is flagged by react-hooks/
+  // error-boundaries: render-phase errors are not caught by this block).
+  let lang = "text";
+  let code = "";
+  let formattedHighlightLines: string | undefined;
+  let failed = false;
+
   try {
     // Validate GitHub URL
     if (!url.includes("github.com")) {
@@ -197,35 +205,31 @@ export default async function GithubCodeBlock({
 
     // Format highlight lines for Shiki
     // Priority: explicitly provided highlightLines prop > lines from URL loc
-    const formattedHighlightLines = formatHighlightLines(
+    formattedHighlightLines = formatHighlightLines(
       highlightLines || reference.highlightLines
     );
 
     // Fetch the code content, extracting specific lines if needed
-    const code = await fetchCode(
+    code = await fetchCode(
       reference.rawUrl,
       extractLines ? reference.fromLine : undefined,
       extractLines ? reference.toLine : undefined
     );
 
-    const lang = getLanguageFromUrl(reference.rawUrl);
-
-    return (
-      <CodeBlock
-        lang={lang}
-        code={code}
-        highlightLines={formattedHighlightLines}
-        wrapper={wrapper}
-      />
-    );
+    lang = getLanguageFromUrl(reference.rawUrl);
   } catch (error) {
     console.error("Error in GithubCodeBlock:", error);
-    return (
-      <CodeBlock
-        lang="text"
-        code={`// Error: ${error instanceof Error ? error.message : String(error)}`}
-        wrapper={wrapper}
-      />
-    );
+    failed = true;
+    lang = "text";
+    code = `// Error: ${error instanceof Error ? error.message : String(error)}`;
   }
+
+  return (
+    <CodeBlock
+      lang={lang}
+      code={code}
+      highlightLines={failed ? undefined : formattedHighlightLines}
+      wrapper={wrapper}
+    />
+  );
 }
