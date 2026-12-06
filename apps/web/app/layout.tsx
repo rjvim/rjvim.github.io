@@ -36,8 +36,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- meta-scan's auto-loader intentionally loads synchronously (original behavior on main) so its instrumentation runs before the page's own scripts; switching to async would change execution timing -- a behavior change, not a lint fix */}
         <script
-          async
           crossOrigin="anonymous"
           src="//cdn.jsdelivr.net/npm/meta-scan@0.15.0/dist/auto.global.js"
           data-auto-enable={"false"}
