@@ -65,7 +65,7 @@ export function OhImgBaseTemplate({
 
   return (
     <div
-      className={cn(
+      tw={cn(
         "relative flex w-full h-full",
         "flex flex-col",
         mergedLayout?.layoutContainer
@@ -73,7 +73,7 @@ export function OhImgBaseTemplate({
     >
       {background?.imageSrc && (
         <img
-          className="absolute inset-0"
+          tw="absolute inset-0"
           alt="Background image"
           src={background.imageSrc}
           width={1200}
@@ -84,7 +84,7 @@ export function OhImgBaseTemplate({
       {/* Background Gradient layer */}
       {mergedGradient && mergedGradient.direction !== "none" && (
         <div
-          className="absolute inset-0"
+          tw="absolute inset-0"
           style={getGradientStyle(mergedGradient as GradientLayer)}
         />
       )}
@@ -92,27 +92,27 @@ export function OhImgBaseTemplate({
       {/* Pattern Overlay layer */}
       {mergedPattern && mergedPattern.type !== "none" && (
         <div
-          className="absolute inset-0"
+          tw="absolute inset-0"
           style={getPatternStyle(mergedPattern as PatternLayer)}
         />
       )}
 
       {/* Content container */}
-      <div className={cn("flex", mergedLayout?.contentContainer)}>
+      <div tw={cn("flex", mergedLayout?.contentContainer)}>
         {content?.logoSrc && (
-          <div className={cn("flex", mergedLayout?.logoContainer)}>
+          <div tw={cn("flex", mergedLayout?.logoContainer)}>
             <img
               alt={content.title || "Logo"}
               src={content.logoSrc}
-              className={mergedLayout?.logo}
+              tw={mergedLayout?.logo}
             />
           </div>
         )}
 
         {content.tags && content.tags?.length > 0 && (
-          <div className={cn("flex", mergedLayout?.tagContainer)}>
+          <div tw={cn("flex", mergedLayout?.tagContainer)}>
             {content.tags.map((tag, index) => (
-              <div key={index} className={mergedLayout?.tag}>
+              <div key={index} tw={mergedLayout?.tag}>
                 {tag}
               </div>
             ))}
@@ -120,7 +120,7 @@ export function OhImgBaseTemplate({
         )}
 
         <div
-          className={cn("flex-1", mergedLayout?.title)}
+          tw={cn("flex-1", mergedLayout?.title)}
           style={{
             fontFamily: "Inter_18pt-Bold",
           }}
@@ -130,7 +130,7 @@ export function OhImgBaseTemplate({
 
         {content.description && (
           <div
-            className={mergedLayout?.description}
+            tw={mergedLayout?.description}
             style={{
               fontFamily: "Inter_18pt-Regular",
             }}
@@ -141,7 +141,7 @@ export function OhImgBaseTemplate({
 
         {content.website && (
           <div
-            className={mergedLayout?.website}
+            tw={mergedLayout?.website}
             style={{
               fontFamily: "Inter_18pt-Regular",
             }}
