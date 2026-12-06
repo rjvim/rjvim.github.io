@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { getSeriesInfo } from "./utils";
 import { cn } from "./utils";
-import { BlogConfiguration } from "./types";
+import { BlogConfiguration, type BlogPost } from "./types";
 import { createUrlUtils } from "./url-utils";
 
 interface SeriesComponentProps {
   seriesName: string;
   currentPart: number;
-  posts: any[];
+  posts: BlogPost[];
   configuration?: BlogConfiguration;
 }
 

@@ -10,10 +10,16 @@ import {
   getSeriesSlug,
   getCategorySlug,
 } from "./page-type";
+import {
+  type BlogCategory,
+  type BlogConstants,
+  type BlogSeries,
+  type BlogSource,
+} from "./types";
 import { createUrlUtils } from "./url-utils";
 
 // Helper function to generate image metadata for OpenGraph and Twitter
-function getImageMetadata(url: string, blogConstants: any) {
+function getImageMetadata(url: string, blogConstants: BlogConstants) {
   return {
     alt: blogConstants.blogTitle,
     url,
@@ -24,11 +30,11 @@ function getImageMetadata(url: string, blogConstants: any) {
 
 export async function generateBlogMetadata(props: {
   params: { slug?: string[] };
-  createBlogMetadata: (override: Metadata, blogConstants: any) => Metadata;
-  blogConstants: any;
-  blogSource: any;
-  getCategoryBySlug: (slug: string) => any;
-  getSeriesBySlug: (slug: string) => any;
+  createBlogMetadata: (override: Metadata, blogConstants: BlogConstants) => Metadata;
+  blogConstants: BlogConstants;
+  blogSource: BlogSource;
+  getCategoryBySlug: (slug: string) => BlogCategory;
+  getSeriesBySlug: (slug: string) => BlogSeries;
 }): Promise<Metadata> {
   const {
     params,
@@ -132,10 +138,10 @@ export async function generateBlogMetadata(props: {
         title: blogConstants.blogTitle,
         description: blogConstants.blogDescription,
         openGraph: {
-          url: blogConstants.urls.blogBase,
+          url: blogConstants.blogBase,
         },
         alternates: {
-          canonical: blogConstants.urls.blogBase,
+          canonical: blogConstants.blogBase,
         },
       }, blogConstants);
     }

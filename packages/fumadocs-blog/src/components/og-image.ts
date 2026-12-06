@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   isBlogRootPage,
   isSeriesPage,
@@ -9,6 +8,7 @@ import {
   getCategorySlug,
   getPageNumber,
 } from "./page-type";
+import type { BlogSource } from "./types";
 
 export interface OGImageMetadata {
   /**
@@ -45,7 +45,7 @@ export interface OGImageGeneratorConfig {
   /**
    * Blog source to get post data
    */
-  blogSource: any;
+  blogSource: BlogSource;
 }
 
 /**

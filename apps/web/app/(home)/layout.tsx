@@ -4,7 +4,6 @@ import { baseOptions, linkItems } from "@/app/layout.config";
 import { resolveLinkItems } from "fumadocs-ui/layouts/shared";
 import { Header } from "@/components/header";
 import { SocialIcons } from "@repo/ui/components/social-icons";
-import BigFooter from "@/components/big-footer";
 import SimpleFooter from "@/components/simple-footer";
 
 export default function Layout({ children }: { children: ReactNode }) {

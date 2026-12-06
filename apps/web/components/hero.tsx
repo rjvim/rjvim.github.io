@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { MoveRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@repo/shadverse/components/button";
-import { Icons } from "./icons";
 import { SocialIcons } from "@repo/ui/components/social-icons";
 import {
   Announcement,
@@ -87,7 +86,7 @@ export default function Hero() {
           <div className="flex flex-row gap-3">
             <Link href="https://x.com/rjv_im" target="_blank">
               <Button size="lg" className="gap-4 cursor-grab" variant="outline">
-                Let's Connect <SocialIcons.x className="w-4 h-4" />
+                Let&apos;s Connect <SocialIcons.x className="w-4 h-4" />
               </Button>
             </Link>
             <Link href="blog" target="_blank">

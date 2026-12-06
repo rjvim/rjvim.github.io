@@ -1,5 +1,5 @@
 import { PostList } from "./post-list";
-import { BlogConfiguration, type BlogPost } from "./types";
+import { BlogConfiguration, type BlogCategory, type BlogPost } from "./types";
 import { getSortedByDatePosts } from "./utils";
 import { createUrlUtils } from "./url-utils";
 
@@ -84,7 +84,7 @@ export function CategoryBlogList({
   disablePagination?: boolean;
   configuration?: BlogConfiguration;
   posts: BlogPost[];
-  getCategoryBySlug: (slug: string) => any;
+  getCategoryBySlug: (slug: string) => BlogCategory;
 }) {
   const pageSize = configuration?.config?.pageSize || 5;
   const categoryInfo = getCategoryBySlug(category);

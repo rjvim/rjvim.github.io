@@ -13,17 +13,23 @@ import {
   getCategorySlug,
   getPageNumber,
 } from "./page-type";
-import { type BlogConfiguration, type BlogSource } from "./types";
+import {
+  type BlogCategory,
+  type BlogConfiguration,
+  type BlogPost,
+  type BlogSeries,
+  type BlogSource,
+} from "./types";
 import { getSortedByDatePosts } from "./utils";
 
 interface BlogWrapperProps {
   params: { slug?: string[] };
   blogSource: BlogSource;
-  posts: any[];
+  posts: BlogPost[];
   configuration: BlogConfiguration;
-  getCategoryBySlug: (slug: string) => any;
-  getSeriesBySlug: (slug: string) => any;
-  mdxComponents: any;
+  getCategoryBySlug: (slug: string) => BlogCategory;
+  getSeriesBySlug: (slug: string) => BlogSeries;
+  mdxComponents: unknown;
   includeDrafts: boolean;
 }
 

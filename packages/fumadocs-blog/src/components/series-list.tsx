@@ -1,16 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { getPostsBySeries } from "./utils";
 import { BookOpen } from "lucide-react";
-import { BlogConfiguration } from "./types";
+import {
+  type BlogConfiguration,
+  type BlogPost,
+  type BlogSeries,
+} from "./types";
 import { slot } from "./shared";
 
 interface SeriesListProps {
   seriesSlug: string;
   configuration?: BlogConfiguration;
-  posts?: any[];
-  getSortedByDatePosts?: any;
-  getSeriesBySlug: (slug: string) => any;
+  posts?: BlogPost[];
+  getSeriesBySlug: (slug: string) => BlogSeries;
 }
 
 export function SeriesList({
@@ -23,7 +25,7 @@ export function SeriesList({
   const seriesPosts = posts
     .filter((post) => post.data.series === seriesSlug)
     .sort((a, b) => {
-      return a.data.seriesPart - b.data.seriesPart;
+      return (a.data.seriesPart ?? 0) - (b.data.seriesPart ?? 0);
     });
 
   return (

@@ -9,7 +9,6 @@ import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 import {
   transformerRemoveNotationEscape,
-  transformerNotationHighlight,
   transformerNotationFocus,
   transformerMetaHighlight,
 } from "@shikijs/transformers";

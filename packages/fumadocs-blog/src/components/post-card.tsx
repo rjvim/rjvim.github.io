@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost, BlogConfiguration } from "./types";
-import { cn } from "./utils";
 
 interface PostCardProps {
   post: NonNullable<BlogPost>;

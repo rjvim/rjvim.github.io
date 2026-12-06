@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./styles/globals.css";
 import { cn } from "@repo/shadverse/lib/utils";
@@ -38,6 +37,7 @@ export default function RootLayout({
     >
       <head>
         <script
+          async
           crossOrigin="anonymous"
           src="//cdn.jsdelivr.net/npm/meta-scan@0.15.0/dist/auto.global.js"
           data-auto-enable={"false"}

@@ -5,7 +5,12 @@ import {
   DocsDescription,
   DocsTitle,
 } from "fumadocs-ui/page";
-import { BlogConfiguration } from "./types";
+import {
+  type BlogCategory,
+  type BlogConfiguration,
+  type BlogPost,
+  type BlogSourcePage,
+} from "./types";
 
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { Calendar, BookOpen } from "lucide-react";
@@ -19,14 +24,14 @@ import { slot } from "./shared";
 import { createUrlUtils } from "./url-utils";
 
 interface SinglePostProps {
-  page: any;
+  page: BlogSourcePage;
   category?: string;
   lastUpdate?: Date;
   tags: string[];
   configuration?: BlogConfiguration;
-  getCategoryBySlug: (slug: string) => any;
-  mdxComponents: any;
-  posts?: any[];
+  getCategoryBySlug: (slug: string) => BlogCategory;
+  mdxComponents: unknown;
+  posts?: BlogPost[];
 }
 
 export function SinglePost({
@@ -53,7 +58,8 @@ export function SinglePost({
             <div className="flex flex-wrap gap-3">
               <span className="inline-flex items-center gap-1.5 capitalize">
                 {getCategoryBySlug(category).icon &&
-                  React.createElement(getCategoryBySlug(category).icon, {
+                  // The truthiness check just above proves icon is defined here.
+                  React.createElement(getCategoryBySlug(category).icon!, {
                     className: "h-4 w-4",
                   })}
                 <Link

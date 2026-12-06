@@ -15,7 +15,9 @@ export default function KeyframesBox() {
     if (isInView) {
       animate(scope.current, { x: 0 }, { type: "spring", duration: 1 });
     }
-  }, [isInView]);
+    // `animate` is memoized by useAnimate on stable inputs, and `scope` is a
+    // ref, so listing them does not change when this effect re-runs.
+  }, [isInView, animate, scope]);
 
   return (
     <div className="flex flex-col gap-4">
