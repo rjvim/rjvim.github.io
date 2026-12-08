@@ -47,3 +47,9 @@
   animation: move 0.6s ease-out forwards;
   will-change: transform;
 }
+
+/* Blank lines in plain-text code blocks hold an empty span, so without a
+   minimum height they collapse. */
+pre > code > .line {
+  min-height: 1lh;
+}

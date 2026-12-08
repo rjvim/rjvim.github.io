@@ -47,6 +47,7 @@ export function SinglePost({
   // Use configuration.cn if available, otherwise use the imported cn
   const classNames = configuration?.cn || cn;
   const MDX = page.data.body;
+  const hasToc = !page.data.full && (page.data.toc?.length ?? 0) > 0;
 
   return (
     <>
@@ -146,9 +147,21 @@ export function SinglePost({
         }}
         sidebar={{ enabled: false, prefetch: false, tabs: false }}
         containerProps={{
+          // Fumadocs derives its sticky offsets from --fd-banner-height. Setting
+          // it to the site header's height keeps the TOC below the header.
           className: classNames(
-            "relative container [--fd-nav-height:calc(var(--spacing)*14)] md:[--fd-nav-height:57px]"
+            "relative container w-full [--fd-banner-height:57px] [--blog-toc-col:0px]",
+            hasToc && "xl:[--blog-toc-col:18rem] xl:gap-x-8",
+            "xl:px-6"
           ),
+          // Replaces Fumadocs' inline grid to put the TOC on the left. The area
+          // names must match the ones Fumadocs assigns to its slots.
+          style: {
+            gridTemplate: `"toc header"
+"toc toc-popover"
+"toc tabs"
+"toc main" 1fr / var(--blog-toc-col) minmax(0, 1fr)`,
+          },
         }}
       >
         {slot(configuration?.backgroundPattern, null)}
@@ -162,9 +175,10 @@ export function SinglePost({
           tableOfContent={{
             style: "clerk",
             single: false,
+            container: { className: "w-full pt-6 pe-0" },
           }}
           className={classNames(
-            "!m-[unset] max-w-none bg-zinc-50/50 dark:bg-zinc-900/50 py-8 md:py-12",
+            "!m-[unset] max-w-none bg-zinc-50/50 dark:bg-zinc-900/50 py-8 md:py-12 xl:py-12",
           )}
         >
           <DocsBody>

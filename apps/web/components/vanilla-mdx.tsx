@@ -34,15 +34,17 @@ export default function VanillaMdx({
         sidebar={{ enabled: false, prefetch: false, tabs: false }}
         containerProps={{
           className: cn(
-            "vanilla-page-layout relative container md:[--fd-nav-height:57px]"
+            "vanilla-page-layout relative container w-full min-h-0 flex-1 [--fd-banner-height:57px]"
           ),
         }}
       >
         <GridBackground maxWidthClass="container" />
         <DocsPage
           toc={toc}
-          className="vanilla-page-article !m-[unset] max-w-none"
+          className="vanilla-page-article !m-[unset] max-w-[1200px] pt-8 md:pt-12 xl:pt-12 pb-0"
           tableOfContent={{
+            // Without this, Fumadocs reserves an empty TOC column.
+            enabled: Boolean(toc?.length),
             style: "clerk",
             single: false,
           }}
