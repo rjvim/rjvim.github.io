@@ -4,7 +4,8 @@ import { getSeriesNames } from "./utils";
 export async function generateAllParams(
   blogSource: BlogSource,
   posts: BlogPost[],
-  includeBlogPosts = true
+  includeBlogPosts = true,
+  pageSize = 5
 ) {
   const blogPostsParams = await blogSource.generateParams();
 
@@ -12,10 +13,10 @@ export async function generateAllParams(
   const seriesParams = generateSeriesPathParams(posts);
 
   // Get root and pagination params
-  const rootParams = generateRootPathParams(blogPostsParams);
+  const rootParams = generateRootPathParams(blogPostsParams, pageSize);
 
   // Generate category params (both category pages and their pagination)
-  const categoryParams = generateCategoryPathParams(blogPostsParams);
+  const categoryParams = generateCategoryPathParams(blogPostsParams, pageSize);
 
   // Combine all params
   const allParams = [...rootParams, ...categoryParams, ...seriesParams];
@@ -39,19 +40,20 @@ export async function generateAllParams(
  */
 export async function generateBlogStaticParams(
   blogSource: BlogSource,
-  posts: BlogPost[]
+  posts: BlogPost[],
+  pageSize = 5
 ) {
-  return await generateAllParams(blogSource, posts, true);
+  return await generateAllParams(blogSource, posts, true, pageSize);
 }
 
 /**
  * Builds URLs for the blog root path and its paginated versions
  */
 export function generateRootPathParams(
-  blogPostsParams: Array<{ slug: string[] }>
+  blogPostsParams: Array<{ slug: string[] }>,
+  pageSize = 5
 ) {
-  const postsPerPage = 5;
-  const totalPages = Math.ceil(blogPostsParams.length / postsPerPage);
+  const totalPages = Math.ceil(blogPostsParams.length / pageSize);
 
   // Generate pagination params for root route - skip page 1 as it's handled by the root route
   const rootPaginationParams = Array.from(
@@ -72,9 +74,9 @@ export function generateRootPathParams(
  * Builds URLs for category paths and their paginated versions
  */
 export function generateCategoryPathParams(
-  blogPostsParams: Array<{ slug: string[] }>
+  blogPostsParams: Array<{ slug: string[] }>,
+  pageSize = 5
 ) {
-  const postsPerPage = 5;
 
   // Extract categories from two-part slugs
   const categoryPages = blogPostsParams
@@ -97,7 +99,7 @@ export function generateCategoryPathParams(
       return postSlug.slug?.length === 2 && postSlug.slug[0] === categorySlug;
     });
 
-    const categoryTotalPages = Math.ceil(categoryPosts.length / postsPerPage);
+    const categoryTotalPages = Math.ceil(categoryPosts.length / pageSize);
 
     // Skip page 1 as it's handled by the category route
     for (let i = 1; i < categoryTotalPages; i++) {
@@ -125,10 +127,11 @@ export function generateSeriesPathParams(posts: BlogPost[]) {
  */
 export async function generateOgImageStaticParams(
   blogSource: BlogSource,
-  posts: BlogPost[]
+  posts: BlogPost[],
+  pageSize = 5
 ) {
   // Get all the regular params first
-  const params = await generateAllParams(blogSource, posts, true);
+  const params = await generateAllParams(blogSource, posts, true, pageSize);
 
   // Create image routes by adding image.png to each existing slug array
   const imageRoutes = params.map((param) => {

@@ -17,6 +17,12 @@ The `GithubCodeBlock` component allows you to embed and display code from GitHub
 
 You need to have fumadocs setup ready and running
 
+Install the Shiki transformers used for line highlighting:
+
+```package-install
+@shikijs/transformers
+```
+
 ### 1. Copy following code anywhere into your components
 
 _I am still working on a better way if there is one like using shadcn cli_
@@ -44,11 +50,11 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 ### 3. Basic Usage
 
 ```tsx title="usage"
-<GithubCodeBlock url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json" />
+<GithubCodeBlock url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json" />
 ```
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json"
   wrapper={{ title: "result" }}
 />
 
@@ -68,11 +74,11 @@ The component accepts the following props:
 ### Display a Complete File
 
 ```tsx title="usage"
-<GithubCodeBlock url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json" />
+<GithubCodeBlock url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json" />
 ```
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json"
   wrapper={{ title: "result" }}
 />
 
@@ -82,13 +88,13 @@ You can extract specific lines from a file by adding a line reference to the URL
 
 ```tsx title="usage"
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   extractLines={true}
 />
 ```
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   extractLines={true}
   wrapper={{ title: "result" }}
 />
@@ -99,13 +105,13 @@ You can highlight specific lines using the `highlightLines` prop:
 
 ```tsx title="usage"
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json"
   highlightLines="{2,4}"
 />
 ```
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json"
   highlightLines="{2,4}"
   wrapper={{ title: "result" }}
 />
@@ -114,16 +120,18 @@ You can highlight specific lines using the `highlightLines` prop:
 
 You can extract specific lines and highlight them at the same time:
 
+Line numbers in `highlightLines` count from the first extracted line, so `{2}` here is line 3 of the original file.
+
 ```tsx title="usage"
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   extractLines={true}
   highlightLines="{2}"
 />
 ```
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   extractLines={true}
   highlightLines="{2}"
   wrapper={{ title: "result" }}
@@ -134,13 +142,13 @@ You can extract specific lines and highlight them at the same time:
 The component will automatically use line references in the URL hash for highlighting if no `highlightLines` prop is provided:
 
 ```tsx title="usage"
-<GithubCodeBlock url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4" />
+<GithubCodeBlock url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4" />
 ```
 
 This will highlight lines 2-4 if `extractLines` is `false`:
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   wrapper={{ title: "result" }}
 />
 
@@ -150,13 +158,13 @@ You can override the automatic URL-based highlighting by providing your own `hig
 
 ```tsx title="usage"
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   highlightLines="{3}"
 />
 ```
 
 <GithubCodeBlock
-  url="https://github.com/rjvim/react-component-library-starter/blob/main/lerna.json#L2-L4"
+  url="https://github.com/rjvim/rjvim.github.io/blob/main/turbo.json#L2-L4"
   highlightLines="{3}"
   wrapper={{ title: "result" }}
 />

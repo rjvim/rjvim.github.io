@@ -36,7 +36,7 @@ export default async function Page(props: {
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
-  return generateBlogStaticParams(blogSource, posts);
+  return generateBlogStaticParams(blogSource, posts, blogConstants.pageSize);
 }
 
 export async function generateMetadata(props: {

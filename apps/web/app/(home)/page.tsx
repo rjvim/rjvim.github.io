@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { GridBackground } from "@repo/ui/components/grid-background";
 import { getBlogPosts } from "@/lib/source";
 
 // One line each. Edit freely; order is display order.
@@ -24,14 +23,14 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="container mx-auto grid gap-3 px-4 py-10 md:grid-cols-12 md:gap-8 lg:px-6 lg:py-14">
-      <div className="md:col-span-3">{label}</div>
-      <div className="max-w-2xl md:col-span-9">{children}</div>
+    <section className="mx-auto w-full max-w-[592px] px-4 pb-12">
+      <div className="mb-3">{label}</div>
+      {children}
     </section>
   );
 }
 
-const labelClass = "text-base font-semibold leading-7";
+const labelClass = "text-base font-medium leading-[26px]";
 
 const dayFormat = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -56,86 +55,82 @@ export default function HomePage() {
   const postsByYear = getPostsByYear();
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-x-hidden">
-      <GridBackground maxWidthClass="container" />
+    <div className="flex flex-1 flex-col py-8 md:py-12 text-left">
+      <Section label={<h1 className={labelClass}>Rajiv Seelam</h1>}>
+        <p className="leading-[26px]">
+          I&apos;m a software engineer and entrepreneur. Since 2016 I&apos;ve
+          run{" "}
+          <a href="https://betalectic.com" className={linkClass}>
+            betalectic.com
+          </a>
+          , a web development agency that helps first-time founders go to
+          market with production-ready applications. You can find me on{" "}
+          <a href="https://x.com/rjv_im" className={linkClass}>
+            X
+          </a>
+          .
+        </p>
+      </Section>
 
-      <div className="flex flex-col divide-y divide-dashed divide-border/70 text-left dark:divide-border">
-        <Section label={<h1 className={labelClass}>Rajiv Seelam</h1>}>
-          <p className="leading-7">
-            I&apos;m a software engineer and entrepreneur. Since 2016 I&apos;ve
-            run{" "}
-            <a href="https://betalectic.com" className={linkClass}>
-              betalectic.com
-            </a>
-            , a web development agency that helps first-time founders go to
-            market with production-ready applications. You can find me on{" "}
-            <a href="https://x.com/rjv_im" className={linkClass}>
-              X
-            </a>
-            .
-          </p>
-        </Section>
-
-        <Section
-          label={
-            <h2 id="beliefs" className={labelClass}>
-              Beliefs
-            </h2>
-          }
+      <Section
+        label={
+          <h2 id="beliefs" className={labelClass}>
+            Beliefs
+          </h2>
+        }
+      >
+        <ul
+          aria-labelledby="beliefs"
+          className="list-disc space-y-2 pl-5 leading-[26px] marker:text-muted-foreground"
         >
-          <ul
-            aria-labelledby="beliefs"
-            className="list-disc space-y-2 pl-5 leading-7 marker:text-muted-foreground"
-          >
-            {beliefs.map((belief) => (
-              <li key={belief}>{belief}</li>
-            ))}
-          </ul>
-        </Section>
+          {beliefs.map((belief) => (
+            <li key={belief}>{belief}</li>
+          ))}
+        </ul>
+      </Section>
 
-        <Section
-          label={
-            <h2 id="writing" className={labelClass}>
-              Writing
-            </h2>
-          }
-        >
-          <div className="space-y-8">
-            {postsByYear.map(([year, posts]) => (
-              <section
-                key={year}
-                aria-labelledby={`year-${year}`}
-                className="grid gap-2 sm:grid-cols-[4rem_1fr] sm:gap-4"
+      <Section
+        label={
+          <h2 id="writing" className={labelClass}>
+            Writing
+          </h2>
+        }
+      >
+        <div className="space-y-8">
+          {postsByYear.map(([year, posts]) => (
+            <section
+              key={year}
+              aria-labelledby={`year-${year}`}
+              className="grid gap-2 sm:grid-cols-[4rem_1fr] sm:gap-4"
+            >
+              <h3
+                id={`year-${year}`}
+                className="text-sm leading-[26px] text-muted-foreground tabular-nums"
               >
-                <h3
-                  id={`year-${year}`}
-                  className="text-sm leading-7 text-muted-foreground tabular-nums"
-                >
-                  {year}
-                </h3>
-                <ul className="space-y-2">
-                  {posts.map((post) => (
-                    <li
-                      key={post.url}
-                      className="flex items-baseline justify-between gap-4 leading-7"
+                {year}
+              </h3>
+              <ul className="space-y-2">
+                {posts.map((post) => (
+                  <li
+                    key={post.url}
+                    className="flex items-baseline justify-between gap-4 leading-[26px]"
+                  >
+                    <Link href={post.url} className={linkClass}>
+                      {post.data.title}
+                    </Link>
+                    <time
+                      dateTime={post.data.date.toISOString().slice(0, 10)}
+                      className="shrink-0 text-sm text-muted-foreground tabular-nums"
                     >
-                      <Link href={post.url} className={linkClass}>
-                        {post.data.title}
-                      </Link>
-                      <time
-                        dateTime={post.data.date.toISOString().slice(0, 10)}
-                        className="shrink-0 text-sm text-muted-foreground tabular-nums"
-                      >
-                        {dayFormat.format(post.data.date)}
-                      </time>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </Section>
-      </div>
+                      {dayFormat.format(post.data.date)}
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </Section>
     </div>
   );
 }

@@ -1,5 +1,3 @@
-import { GridBackground } from "@repo/ui/components/grid-background";
-
 export interface FooterNavigationItem {
   name: string;
   href: string;
@@ -13,26 +11,24 @@ export default function SimpleFooter({
 }) {
   return (
     <footer>
-      <div className="relative isolate mx-auto container px-6 py-12 md:flex md:items-center md:justify-between lg:px-8">
-        <GridBackground maxWidthClass="container" />
-
-        <div className="flex justify-center gap-x-6 md:order-2">
+      <div className="mx-auto flex w-full max-w-[592px] items-center justify-between px-4 py-12">
+        <p className="text-sm text-muted-foreground">
+          &copy; 2025 rjv.im. All rights reserved.
+        </p>
+        <div className="flex gap-x-4">
           {navigation.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="text-gray-600 hover:text-gray-800"
+              className="text-muted-foreground transition-colors hover:text-foreground"
               target="_blank"
               rel="noopener noreferrer"
             >
               <span className="sr-only">{item.name}</span>
-              <item.icon aria-hidden="true" className="size-6" />
+              <item.icon aria-hidden="true" className="size-5" />
             </a>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm/6 text-gray-600 md:order-1 md:mt-0">
-          &copy; 2025 rjv.im. All rights reserved.
-        </p>
       </div>
     </footer>
   );

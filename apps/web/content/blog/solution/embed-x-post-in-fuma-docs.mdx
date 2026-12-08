@@ -36,7 +36,7 @@ The client component wrapper:
 
 Update your `mdx-components.tsx` file to include the XEmbedClient component:
 
-```jsx
+```tsx title="mdx-components.tsx"
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import { XEmbedClient } from "./components/XEmbedClient";
@@ -48,7 +48,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ...components,
   };
 }
-
 ```
 
 ## Step 4: Use the XEmbed Component in Your MDX Files
@@ -63,9 +62,7 @@ Now you can use the XEmbed component in your MDX files:
 
 Here's an example of an embedded X post:
 
-<div className="flex justify-center my-6">
-  <XEmbed url="https://x.com/rjv_im/status/1912033485285376492" width={325} />
-</div>
+<XEmbed url="https://x.com/rjv_im/status/1912033485285376492" width={325} />
 
 ## Documentation
 

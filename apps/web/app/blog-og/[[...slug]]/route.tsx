@@ -31,14 +31,18 @@ export async function GET(
   return generateOGImage({
     title: metadata.title,
     // description: metadata.description,
-    site: "rjv.im",
+    site: blogConstants.siteName,
   });
 }
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
 
-  const imageRoutes = await generateOgImageStaticParams(blogSource, posts);
+  const imageRoutes = await generateOgImageStaticParams(
+    blogSource,
+    posts,
+    blogConstants.pageSize
+  );
 
   console.log("imageRoutes", imageRoutes);
 

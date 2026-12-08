@@ -5,7 +5,7 @@
 @import "tw-animate-css";
 
 @theme {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: -apple-system, system-ui, Inter, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -52,4 +52,29 @@
    minimum height they collapse. */
 pre > code > .line {
   min-height: 1lh;
+}
+
+/* Reading styles. Unlayered on purpose, so they win over Fumadocs' prose and
+   Tailwind's weight utilities. */
+body {
+  line-height: 1.625;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+}
+
+.prose {
+  --tw-prose-body: var(--color-fd-foreground);
+  line-height: 1.625;
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #deddd8;
+  --color-fd-background: #111111;
+  --color-fd-foreground: #deddd8;
 }

@@ -2,6 +2,7 @@
 title: Setup a Blog with NextJS & Fuma Docs
 description: A guide to setup a blog using Fuma Docs on NextJS
 date: 2025-04-23
+lastModified: 2026-12-08
 author: rajiv
 tags: [blog, template, fumadocs, nextjs, mdx]
 image: https://shadcnblocks.com/images/block/placeholder-5.svg
@@ -25,7 +26,9 @@ What features would you want on your blog? Here are the ones I chose:
 
 ## Setup
 
-The official FumaDocs documentation has an article on setting up a blog: [Setup a Blog](https://fumadocs.vercel.app/blog/make-a-blog). Using that as a foundation, I built my blog with the features above.
+Updated December 2026 for Fumadocs 16.
+
+The official FumaDocs documentation has an article on setting up a blog: [Setup a Blog](https://www.fumadocs.dev/blog/make-a-blog). Using that as a foundation, I built my blog with the features above.
 
 You can proceed in two ways:
 
@@ -40,15 +43,15 @@ You can proceed in two ways:
 
 ### Install Fuma Docs
 
-You need a working Fuma Docs setup. If you don't have one, create it using the following command:
+You need Node.js 22.14 or newer for the tooling. You also need a working Fuma Docs setup. If you don't have one, create it using the following command:
 
-```package-install
+```bash
 pnpm create fumadocs-app
 ```
 
-Or you can configure FumaDocs [manually](https://fumadocs.vercel.app/docs/ui/manual-installation).
+Or you can configure FumaDocs [manually](https://www.fumadocs.dev/docs/next/manual-installation).
 
-At this point, you should have a basic setup ready with the files: `source.config.ts` and `lib/source.ts`.
+At this point, you should have a basic setup ready with the file: `lib/source.ts`.
 
 </Step>
 
@@ -56,10 +59,10 @@ At this point, you should have a basic setup ready with the files: `source.confi
 
 ### Setup ShadCN Components
 
-If you already have shadcn set up, you don't need to run the following command.
+If you already have shadcn set up, you don't need to run the following command. shadcn init now defaults to Base UI, but the blog code uses `asChild` on `PopoverTrigger`, so we need the Radix base:
 
 ```bash
-pnpm dlx shadcn@latest init
+pnpm dlx shadcn@latest init -b radix
 ```
 
 We need the following components:
@@ -75,10 +78,26 @@ You can add all of the above with:
 pnpm dlx shadcn@latest add button popover badge card
 ```
 
-We also need a **book** icon component, which is used when displaying series:
+We also need a **book** icon component, which is used when displaying series. The component is on 21st.dev, but that now needs a login, so download the files from my repo instead:
 
 ```bash
-pnpm dlx shadcn@latest add "https://21st.dev/r/designali-in/book"
+curl -o components/ui/book.tsx https://raw.githubusercontent.com/rjvim/rjvim.github.io/main/packages/shadverse/src/components/ui/book.tsx
+```
+
+```bash
+curl -o app/book.css https://raw.githubusercontent.com/rjvim/rjvim.github.io/main/packages/shadverse/src/styles/book.css
+```
+
+Fix the import in `book.tsx`:
+
+```bash
+sed -i '' 's|@repo/shadverse/lib/utils|@/lib/utils|g' components/ui/book.tsx
+```
+
+And add the CSS import at the top of `app/global.css`:
+
+```css title="global.css"
+@import "./book.css";
 ```
 
 </Step>
@@ -93,36 +112,32 @@ Install `zod` as we will use it to add a frontmatter schema.
 zod
 ```
 
-Now define a collection for the blog. Add the following:
+Now define a collection for the blog in `lib/source.ts`. Your file should look like this:
 
-```ts title="source.config.ts"
-import {
-  defineDocs,
-  defineConfig,
-  defineCollections,
-  frontmatterSchema,
-} from "fumadocs-mdx/config";
-import { z } from "zod";
+```ts title="lib/source.ts"
+import { llms, loader } from 'fumadocs-core/source';
+import { docsRoute } from './shared';
+import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { z } from 'zod';
 
-export const blog = defineCollections({
-  type: "doc",
-  dir: "content/blog",
-  schema: frontmatterSchema.extend({
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema,
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
+
+const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  schema: pageSchema.extend({
+    title: z.string(),
     author: z.string(),
-    date: z
-      .string()
-      .or(z.date())
-      .transform((value, context) => {
-        try {
-          return new Date(value);
-        } catch {
-          context.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: "Invalid date",
-          });
-          return z.NEVER;
-        }
-      }),
+    date: z.coerce.date(),
     tags: z.array(z.string()).optional(),
     image: z.string().optional(),
     draft: z.boolean().optional().default(false),
@@ -130,27 +145,29 @@ export const blog = defineCollections({
     seriesPart: z.number().optional(),
   }),
 });
-```
-
-Add the following to `lib/source.ts`:
-
-```ts title="lib/source.ts"
-import { docs, blog } from "@/.source";
-import { loader } from "fumadocs-core/source";
-import { createMDXSource } from "fumadocs-mdx";
 
 export const blogSource = loader({
-  baseUrl: "/blog",
-  source: createMDXSource(blog),
+  baseUrl: '/blog',
+  source: blog.toFumadocsSource(),
 });
 
-export const {
-  getPage: getBlogPost,
-  getPages: getBlogPosts,
-  pageTree: pageBlogTree,
-} = blogSource;
-
+export const { getPage: getBlogPost, getPages: getBlogPosts } = blogSource;
 export type BlogPost = ReturnType<typeof getBlogPost>;
+
+// See https://fumadocs.dev/docs/headless/source-api for more info
+export const source = loader({
+  baseUrl: docsRoute,
+  source: docs.toFumadocsSource(),
+  plugins: [],
+});
+
+export const docsLlms = llms(source, {
+  renderPage: async (page) => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
+  // link to the files under `/llms.mdx`
+  renderUrl: (item) => (/^\/.*\.(md|txt)$/.test(item.url) ? `/llms.mdx${item.url}` : item.url),
+});
 ```
 
 </Step>
@@ -179,6 +196,14 @@ npx giget gh:rjvim/rjvim.github.io/apps/web/app/\(home\)/blog app/\(home\)/blog 
 npx giget gh:rjvim/rjvim.github.io/apps/web/app/blog-og app/blog-og --force
 ```
 
+**Install the packages the copied code needs**
+
+A new app does not have these:
+
+```bash
+pnpm add @radix-ui/react-slot clsx tailwind-merge
+```
+
 **Correct the imports**
 
 _The original components are built to work with a monorepo, so we need to correct the imports._
@@ -192,6 +217,12 @@ sed -i '' 's|@repo/fumadocs-blog/blog|@/fumadocs-blog|g' 'app/(home)/blog/[[...s
 ```bash
 sed -i '' 's|@repo/fumadocs-blog/blog|@/fumadocs-blog|g' 'app/blog-og/[[...slug]]/route.tsx'
 ```
+
+```bash
+sed -i '' 's|@/mdx-components|@/components/mdx|g' 'app/(home)/blog/[[...slug]]/page.tsx'
+```
+
+These seds use macOS syntax. On Linux, drop the `''` after `sed -i`.
 
 **Add styles to global.css**
 
@@ -234,13 +265,7 @@ import { PostCard } from "@/fumadocs-blog";
 import {
   Brain,
   Book as LucideBook,
-  Code,
-  Cog,
-  Lightbulb,
   Megaphone,
-  Rocket,
-  Users,
-  Wrench,
   BookIcon,
 } from "lucide-react";
 

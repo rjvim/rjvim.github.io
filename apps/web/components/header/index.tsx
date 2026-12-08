@@ -11,10 +11,7 @@ import {
   LanguageSelect,
   LanguageSelectText,
 } from "fumadocs-ui/layouts/shared/slots/language-select";
-import {
-  FullSearchTrigger,
-  SearchTrigger,
-} from "fumadocs-ui/layouts/shared/slots/search-trigger";
+import { SearchTrigger } from "fumadocs-ui/layouts/shared/slots/search-trigger";
 import type { HomeLayoutProps } from "fumadocs-ui/layouts/home";
 import { LinkItem, type LinkItemType } from "fumadocs-ui/layouts/shared";
 import { SearchOnly } from "fumadocs-ui/contexts/search";
@@ -89,7 +86,7 @@ export const Header = ({
     <Navbar>
       <Link
         href={nav.url ?? "/"}
-        className="inline-flex items-center gap-2.5 font-semibold"
+        className="inline-flex items-center gap-2.5 font-medium"
       >
         {typeof nav.title === "function" ? <nav.title /> : nav.title}
       </Link>
@@ -108,8 +105,7 @@ export const Header = ({
       <div className="flex flex-1 flex-row items-center justify-end lg:gap-1.5">
         {enableSearch ? (
           <SearchOnly>
-            <SearchTrigger className="lg:hidden" />
-            <FullSearchTrigger className="w-full max-w-[240px] max-lg:hidden" />
+            <SearchTrigger />
           </SearchOnly>
         ) : null}
         {/* <ThemeToggle className='max-lg:hidden' /> */}

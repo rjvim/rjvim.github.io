@@ -32,20 +32,6 @@ export function createMetadata(override: Metadata): Metadata {
       },
       ...override.alternates,
     },
-    icons: {
-      icon: [
-        {
-          media: "(prefers-color-scheme: light)",
-          url: "/assets/light-logo.svg",
-          href: "/assets/light-logo.svg",
-        },
-        {
-          media: "(prefers-color-scheme: dark)",
-          url: "/assets/dark-logo.svg",
-          href: "/assets/dark-logo.svg",
-        },
-      ],
-    },
   };
 }
 

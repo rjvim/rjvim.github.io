@@ -33,11 +33,10 @@ function formatHighlightLines(highlightLines?: string): string | undefined {
 }
 
 function getLanguageFromUrl(url: string): string {
-  try {
-    return url.split(".").pop()?.toLowerCase() || "";
-  } catch {
-    return "";
-  }
+  const fileName = url.split("/").pop() ?? "";
+  const dot = fileName.lastIndexOf(".");
+  // No extension (Dockerfile) or a dotfile (.gitignore): render as plain text
+  return dot > 0 ? fileName.slice(dot + 1).toLowerCase() : "text";
 }
 
 function parseGitHubUrl(url: string): GitHubReference {
@@ -171,6 +170,8 @@ export async function CodeBlock({
       light: "github-light",
       dark: "github-dark",
     },
+    // Use CSS variables for colors, so dark mode works
+    defaultColor: false,
     components: {
       pre: Base.Pre,
     },
@@ -204,9 +205,10 @@ export default async function GithubCodeBlock({
     const reference = parseGitHubUrl(url);
 
     // Format highlight lines for Shiki
-    // Priority: explicitly provided highlightLines prop > lines from URL loc
+    // Priority: explicitly provided highlightLines prop > lines from URL loc.
+    // Extracted code is renumbered from 1, so the URL's line numbers don't apply.
     formattedHighlightLines = formatHighlightLines(
-      highlightLines || reference.highlightLines
+      highlightLines || (extractLines ? undefined : reference.highlightLines)
     );
 
     // Fetch the code content, extracting specific lines if needed

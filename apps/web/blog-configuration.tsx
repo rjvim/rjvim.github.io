@@ -1,5 +1,4 @@
 import type { Metadata } from "next/types";
-import { GridBackground } from "@repo/ui/components/grid-background";
 import { cn } from "@repo/shadverse/lib/utils";
 import { Button } from "@repo/shadverse/components/button";
 import {
@@ -48,7 +47,7 @@ export const blogConstants: BlogConstants = {
   // URLs
   blogBase: "/blog",
   blogOgImageBase: "blog-og",
-  pageSize: 5,
+  pageSize: 20,
 };
 
 export function createBlogMetadata(
@@ -89,30 +88,12 @@ export function createBlogMetadata(
       },
       ...override.alternates,
     },
-    icons: {
-      icon: [
-        {
-          media: "(prefers-color-scheme: light)",
-          url: "/assets/light-logo.svg",
-          href: "/assets/light-logo.svg",
-        },
-        {
-          media: "(prefers-color-scheme: dark)",
-          url: "/assets/dark-logo.svg",
-          href: "/assets/dark-logo.svg",
-        },
-      ],
-    },
   };
 }
 
 export function getBlogConfiguration(): BlogConfiguration {
   return {
     PostCard: PostCard,
-    backgroundPattern: {
-      enabled: true,
-      component: <GridBackground maxWidthClass="container" />,
-    },
     Button,
     Popover,
     PopoverContent,
@@ -124,7 +105,7 @@ export function getBlogConfiguration(): BlogConfiguration {
     config: {
       blogBase: blogConstants.blogBase,
       blogOgImageBase: blogConstants.blogOgImageBase,
-      pageSize: 5,
+      pageSize: 20,
     },
   };
 }
@@ -197,12 +178,6 @@ export const getCategoryBySlug = (slug: string) => {
 
 export const getSeriesBySlug = (slug: string) => {
   const series = {
-    x: {
-      label: "Series X",
-      icon: LucideBook,
-      description:
-        "A comprehensive series on Zero Trust security architecture.",
-    },
     "building-react-component-library": {
       label: "Building React Component Library",
       icon: LucideBook,

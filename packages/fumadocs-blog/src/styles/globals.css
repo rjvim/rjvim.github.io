@@ -1,1 +1,24 @@
 @source "../components/**/*.{ts,tsx}";
+
+/* Posts: text is 560px wide. Code and tables may use the full 720px column. */
+.blog-post .prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.blog-post .prose h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+@media (min-width: 48rem) {
+  .blog-post .prose > figure,
+  .blog-post .prose > div[data-orientation],
+  .blog-post .prose > div:has(> table) {
+    margin-inline: -80px;
+  }
+}
